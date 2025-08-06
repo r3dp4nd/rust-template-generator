@@ -1,6 +1,7 @@
 mod command;
 mod component;
 mod generator;
+mod template;
 
 use crate::component::generate_component;
 use command::Command;
