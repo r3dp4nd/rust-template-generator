@@ -1,6 +1,8 @@
 mod command;
+mod component;
 mod generator;
 
+use crate::component::generate_component;
 use command::Command;
 use generator::generate_project_structure;
 
@@ -10,6 +12,7 @@ fn main() {
 
     match command {
         Command::New { name } => generate_project_structure(&name),
+        Command::GenerateComponent { name } => generate_component(&name),
         Command::Help => Command::print_help(),
     }
 }
