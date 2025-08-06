@@ -1,5 +1,9 @@
 export class {{name}}Component {
   constructor() {
-    console.log('{{name}} component creado');
+    console.log('{{name}} creado');
+
+    {{if service}}
+    this.service = new {{name}}Service();
+    {{endif}}
   }
 }

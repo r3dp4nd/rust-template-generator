@@ -15,6 +15,7 @@ pub fn generate_component(name: &str) {
 
     let mut context = HashMap::new();
     context.insert("name", name.to_string());
+    context.insert("service", "true".to_string());
 
     render_to_file(
         "templates/component.ts.txt",
