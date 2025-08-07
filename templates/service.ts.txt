@@ -1,0 +1,6 @@
+@Injectable()
+export class {{name}}Service {
+  constructor() {
+    console.log('{{name}}Service creado');
+  }
+}

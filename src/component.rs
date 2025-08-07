@@ -1,8 +1,8 @@
 use std::collections::HashMap;
-use std::fs::{create_dir_all, read_to_string, write};
+use std::fs::create_dir_all;
 use std::path::Path;
 
-use crate::template::render_template;
+use crate::utils::render_to_file;
 
 pub fn generate_component(name: &str) {
     let base_path = Path::new("src/app").join(name);
@@ -34,19 +34,4 @@ pub fn generate_component(name: &str) {
     );
 
     println!("Component '{}' generated successfully ✅", name);
-}
-
-pub fn render_to_file(
-    template_path: &str,
-    dest_path: impl AsRef<Path>,
-    context: &HashMap<&str, String>,
-) {
-    println!(
-        "Rendering template '{}' to '{}'.",
-        template_path,
-        dest_path.as_ref().display()
-    );
-    let raw = read_to_string(template_path).expect("Could not read template file.");
-    let content = render_template(&raw, context);
-    write(dest_path, content).expect("The output file could not be written.")
 }

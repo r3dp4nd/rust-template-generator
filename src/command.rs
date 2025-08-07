@@ -1,6 +1,7 @@
 pub enum Command {
     New { name: String },
     GenerateComponent { name: String },
+    GenerateService { name: String },
     Help,
 }
 
@@ -28,6 +29,9 @@ impl Command {
 
                 match args[2].as_str() {
                     "component" => Command::GenerateComponent {
+                        name: args[3].clone(),
+                    },
+                    "service" => Command::GenerateService {
                         name: args[3].clone(),
                     },
                     _ => {

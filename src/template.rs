@@ -1,3 +1,4 @@
+#![allow(unused_variables)]
 use std::collections::HashMap;
 
 /// Replaces `{{var}}` variables and evaluates `{{if var}} ... {{endif}}` conditionals.
@@ -10,7 +11,7 @@ pub fn render_template(template: &str, values: &HashMap<&str, String>) -> String
 
     while let Some(line) = lines.next() {
         if let Some(var_name) = line
-            .trim_start()
+            .trim()
             .strip_prefix("{{if")
             .and_then(|s| s.strip_suffix("}}"))
         {
